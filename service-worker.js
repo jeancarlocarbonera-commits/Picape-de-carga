@@ -1,4 +1,4 @@
-const CACHE_NAME = 'controle-carrinho-esp-v3';
+const CACHE_NAME = 'controle-carrinho-esp-v4';
 const APP_SHELL = [
   './',
   './index.html',
