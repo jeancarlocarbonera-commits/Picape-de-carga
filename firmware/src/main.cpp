@@ -19,6 +19,20 @@ static constexpr uint16_t WEBSOCKET_PORT = 81;
 static constexpr uint32_t COMMAND_TIMEOUT_MS = 650;
 
 // =============================================
+// SENSOR ENCODER LM393 — MOTOR M4
+// =============================================
+
+static constexpr uint8_t SENSOR_ENCODER_PIN = 34;
+static constexpr uint16_t PULSOS_POR_VOLTA = 20;
+static constexpr uint32_t INTERVALO_TELEMETRIA_MS = 500;
+
+static portMUX_TYPE encoderMux = portMUX_INITIALIZER_UNLOCKED;
+
+volatile uint32_t pulsosEncoder = 0;
+
+uint32_t ultimaTelemetriaMs = 0;
+
+// =============================================
 // PINOS DOS MOTORES
 // =============================================
 
@@ -82,6 +96,20 @@ uint32_t ultimoComandoMs = 0;
 bool clienteConectado = false;
 bool recebeuComando = false;
 bool mdnsIniciado = false;
+
+// =============================================
+// CONTAGEM DO ENCODER DO MOTOR M4
+// =============================================
+
+void IRAM_ATTR contarPulsoEncoder() {
+
+  portENTER_CRITICAL_ISR(&encoderMux);
+
+  pulsosEncoder++;
+
+  portEXIT_CRITICAL_ISR(&encoderMux);
+
+}
 
 // =============================================
 // LIMITAR VALORES
@@ -589,6 +617,27 @@ void setup() {
     "Motores inicializados e parados."
   );
 
+  // INICIALIZAR SENSOR OPTICO DO MOTOR M4
+
+  pinMode(SENSOR_ENCODER_PIN, INPUT);
+
+  attachInterrupt(
+    digitalPinToInterrupt(SENSOR_ENCODER_PIN),
+    contarPulsoEncoder,
+    FALLING
+  );
+
+  ultimaTelemetriaMs = millis();
+
+  Serial.println(
+    "Encoder LM393 do M4 inicializado no GPIO34."
+  );
+
+  Serial.printf(
+    "Disco configurado com %u pulsos por volta.\n",
+    (unsigned int)PULSOS_POR_VOLTA
+  );
+
   // INICIAR WI-FI
 
   if (!iniciarWiFi()) {
@@ -640,12 +689,70 @@ void setup() {
 }
 
 // =============================================
+// TELEMETRIA DE RPM DO MOTOR M4
+// =============================================
+
+void atualizarTelemetriaRPM() {
+
+  const uint32_t agora = millis();
+
+  const uint32_t intervalo =
+    agora - ultimaTelemetriaMs;
+
+  if (intervalo < INTERVALO_TELEMETRIA_MS) {
+    return;
+  }
+
+  uint32_t pulsos = 0;
+
+  // Copia e zera o contador de forma segura
+  // em relacao a interrupcao do sensor.
+
+  portENTER_CRITICAL(&encoderMux);
+
+  pulsos = pulsosEncoder;
+
+  pulsosEncoder = 0;
+
+  portEXIT_CRITICAL(&encoderMux);
+
+  const float rpm =
+    (pulsos * 60000.0f) /
+    (PULSOS_POR_VOLTA * (float)intervalo);
+
+  String mensagem = "telemetria:rpm:";
+
+  mensagem += String(rpm, 1);
+
+  if (clienteConectado) {
+
+    webSocket.broadcastTXT(mensagem);
+
+  }
+
+  Serial.printf(
+    "Encoder M4: %lu pulsos em %lu ms | RPM: %.1f\n",
+    (unsigned long)pulsos,
+    (unsigned long)intervalo,
+    rpm
+  );
+
+  ultimaTelemetriaMs = agora;
+
+}
+
+// =============================================
 // LOOP PRINCIPAL
 // =============================================
 
 void loop() {
 
   webSocket.loop();
+
+  // Atualiza a leitura do encoder sem bloquear
+  // os comandos de movimento.
+
+  atualizarTelemetriaRPM();
 
   // PARADA AUTOMATICA POR PERDA DE COMANDOS
 

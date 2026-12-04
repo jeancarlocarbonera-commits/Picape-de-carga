@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
   user-select: none;
@@ -5,8 +6,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-:root { color-scheme: dark; }
-html, body { width: 100%; height: 100%; }
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -20,7 +29,15 @@ body {
   overflow: hidden;
   overscroll-behavior: none;
 }
-button { font: inherit; }
+
+button {
+  font: inherit;
+}
+
+/* =============================================
+   BARRA SUPERIOR
+   ============================================= */
+
 .top-bar {
   display: flex;
   justify-content: space-between;
@@ -31,8 +48,50 @@ button { font: inherit; }
   border-bottom: 1px solid rgba(255,255,255,.1);
   min-height: 49px;
 }
-.top-bar h1 { font-size: 16px; margin: 0; font-weight: 700; }
-.top-actions { display: flex; align-items: center; gap: 10px; }
+
+.top-bar h1 {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =============================================
+   BOTAO CONECTAR
+   ============================================= */
+
+.btn-conectar {
+  background: #00e5ff;
+  color: #0d0e12;
+  border: 0;
+  padding: 7px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 0 10px rgba(0,229,255,.25);
+}
+
+.btn-conectar:active {
+  transform: scale(.96);
+  background: #00b3cc;
+}
+
+.btn-conectar[aria-pressed="true"] {
+  background: #d5b96f;
+  color: #0d0e12;
+}
+
+/* =============================================
+   BOTAO INSTALAR
+   ============================================= */
+
 .btn-instalar {
   background: #00e5ff;
   color: #0d0e12;
@@ -45,8 +104,20 @@ button { font: inherit; }
   white-space: nowrap;
   box-shadow: 0 0 10px rgba(0,229,255,.4);
 }
-.btn-instalar:active { transform: scale(.96); background: #00b3cc; }
-.hidden { display: none !important; }
+
+.btn-instalar:active {
+  transform: scale(.96);
+  background: #00b3cc;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =============================================
+   STATUS DA CONEXAO
+   ============================================= */
+
 .status-badge {
   padding: 4px 10px;
   border-radius: 15px;
@@ -57,9 +128,23 @@ button { font: inherit; }
   background: #563737;
   color: #fff;
 }
-.status-offline { background: #8e3434; }
-.status-online { background: #287d43; }
-.status-connecting { background: #8a6a22; }
+
+.status-offline {
+  background: #8e3434;
+}
+
+.status-online {
+  background: #287d43;
+}
+
+.status-connecting {
+  background: #8a6a22;
+}
+
+/* =============================================
+   PAINEL DE TELEMETRIA
+   ============================================= */
+
 .dashboard {
   display: flex;
   justify-content: center;
@@ -67,6 +152,7 @@ button { font: inherit; }
   padding: 8px;
   background: #151821;
 }
+
 .telemetry-card {
   min-width: 100px;
   text-align: center;
@@ -75,8 +161,25 @@ button { font: inherit; }
   border-radius: 6px;
   border: 1px solid rgba(255,255,255,.05);
 }
-.telemetry-val { font-size: 18px; font-weight: 700; color: #00e5ff; font-variant-numeric: tabular-nums; }
-.telemetry-lbl { font-size: 9px; color: #888; text-transform: uppercase; letter-spacing: .08em; }
+
+.telemetry-val {
+  font-size: 18px;
+  font-weight: 700;
+  color: #00e5ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-lbl {
+  font-size: 9px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+/* =============================================
+   AREA DO COCKPIT
+   ============================================= */
+
 .cockpit-container {
   flex: 1;
   display: flex;
@@ -89,16 +192,36 @@ button { font: inherit; }
   margin: 0 auto;
   min-height: 0;
 }
-.steering-section, .pedal-section { display: flex; flex-direction: column; align-items: center; gap: 9px; }
-.control-caption { color: #00e5ff; font-size: 11px; font-weight: 800; letter-spacing: .18em; }
+
+.steering-section,
+.pedal-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.control-caption {
+  color: #00e5ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+
+/* =============================================
+   VOLANTE
+   ============================================= */
+
 .steering-wrapper {
   position: relative;
   width: min(250px, 42vw, 42vh);
   height: min(250px, 42vw, 42vh);
   flex: 0 1 auto;
 }
+
 .steering-wheel {
-  width: 100%; height: 100%;
+  width: 100%;
+  height: 100%;
   border: 22px solid #1f2330;
   border-top-color: #00e5ff;
   border-radius: 50%;
@@ -109,21 +232,30 @@ button { font: inherit; }
   background: radial-gradient(circle, #151821 30%, #0d0e12 70%);
   touch-action: none;
 }
-.steering-wheel:active { cursor: grabbing; }
+
+.steering-wheel:active {
+  cursor: grabbing;
+}
+
 .steering-wheel::after {
   content: '';
   position: absolute;
-  top: 50%; left: 0; right: 0;
+  top: 50%;
+  left: 0;
+  right: 0;
   height: 16px;
   background: linear-gradient(180deg, #33394a 0%, #1f2330 100%);
   transform: translateY(-50%);
   box-shadow: 0 2px 4px rgba(0,0,0,.5);
   pointer-events: none;
 }
+
 .steering-center {
   position: absolute;
-  top: 50%; left: 50%;
-  width: 60px; height: 60px;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
   background: radial-gradient(circle, #2a2e3d 0%, #151821 100%);
   border: 3px solid #00e5ff;
   border-radius: 50%;
@@ -132,8 +264,27 @@ button { font: inherit; }
   box-shadow: 0 0 10px rgba(0,229,255,.3);
   pointer-events: none;
 }
-.control-hint { color: #777; font-size: 10px; text-align: center; }
-.pedals-container { display: flex; gap: 15px; align-items: flex-end; }
+
+/* =============================================
+   TEXTOS DE AJUDA
+   ============================================= */
+
+.control-hint {
+  color: #777;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* =============================================
+   PEDAIS
+   ============================================= */
+
+.pedals-container {
+  display: flex;
+  gap: 15px;
+  align-items: flex-end;
+}
+
 .pedal {
   width: 85px;
   height: min(170px, 35vh);
@@ -154,9 +305,29 @@ button { font: inherit; }
   -webkit-appearance: none;
   appearance: none;
 }
-.pedal:active, .pedal-ativo { transform: scale(.95); background: linear-gradient(180deg, #222 0%, #000 100%); }
-.pedal-acc:active, .pedal-acc.pedal-ativo { border-color: #5cb85c; color: #5cb85c; }
-.pedal-brake:active, .pedal-brake.pedal-ativo { border-color: #d9534f; color: #d9534f; }
+
+.pedal:active,
+.pedal-ativo {
+  transform: scale(.95);
+  background: linear-gradient(180deg, #222 0%, #000 100%);
+}
+
+.pedal-acc:active,
+.pedal-acc.pedal-ativo {
+  border-color: #5cb85c;
+  color: #5cb85c;
+}
+
+.pedal-brake:active,
+.pedal-brake.pedal-ativo {
+  border-color: #d9534f;
+  color: #d9534f;
+}
+
+/* =============================================
+   RODAPE
+   ============================================= */
+
 .footer-note {
   display: flex;
   flex-direction: column;
@@ -167,12 +338,26 @@ button { font: inherit; }
   color: #999;
   font-size: 10px;
 }
-.safety-note { color: #d5b96f; }
-.install-modal {
-  position: fixed; inset: 0; z-index: 100000;
-  display: flex; align-items: center; justify-content: center;
-  padding: 20px; background: rgba(0,0,0,.72);
+
+.safety-note {
+  color: #d5b96f;
 }
+
+/* =============================================
+   MODAL DE INSTALACAO
+   ============================================= */
+
+.install-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,.72);
+}
+
 .install-panel {
   width: min(420px, 100%);
   padding: 22px;
@@ -181,30 +366,139 @@ button { font: inherit; }
   border-radius: 14px;
   box-shadow: 0 12px 40px rgba(0,0,0,.55);
 }
-.install-panel h2 { margin: 0 0 12px; color: #00e5ff; font-size: 18px; }
-.install-panel p { line-height: 1.5; color: #ddd; font-size: 14px; }
+
+.install-panel h2 {
+  margin: 0 0 12px;
+  color: #00e5ff;
+  font-size: 18px;
+}
+
+.install-panel p {
+  line-height: 1.5;
+  color: #ddd;
+  font-size: 14px;
+}
+
 .btn-fechar {
-  display: block; margin-left: auto; border: 0; border-radius: 20px;
-  padding: 9px 18px; background: #00e5ff; color: #0d0e12; font-weight: 700;
+  display: block;
+  margin-left: auto;
+  border: 0;
+  border-radius: 20px;
+  padding: 9px 18px;
+  background: #00e5ff;
+  color: #0d0e12;
+  font-weight: 700;
 }
+
+/* =============================================
+   TELAS MENORES
+   ============================================= */
+
 @media (max-width: 520px) {
-  .top-bar { padding: 7px 9px; }
-  .top-bar h1 { font-size: 13px; }
-  .top-actions { gap: 5px; }
-  .btn-instalar { font-size: 10px; padding: 6px 8px; }
-  .status-badge { font-size: 9px; padding: 4px 6px; }
-  .cockpit-container { padding: 8px 12px; }
-  .steering-wheel { border-width: 16px; }
-  .pedals-container { gap: 8px; }
-  .pedal { width: 65px; font-size: 10px; }
+
+  .top-bar {
+    padding: 7px 9px;
+  }
+
+  .top-bar h1 {
+    font-size: 13px;
+  }
+
+  .top-actions {
+    gap: 5px;
+  }
+
+  /* Ajuste dos tres cartoes de telemetria */
+
+  .dashboard {
+    gap: 8px;
+    padding: 8px 6px;
+  }
+
+  .telemetry-card {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 4px 5px;
+  }
+
+  .telemetry-val {
+    font-size: 16px;
+  }
+
+  .telemetry-lbl {
+    font-size: 8px;
+  }
+
+  .btn-conectar,
+  .btn-instalar {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .status-badge {
+    font-size: 9px;
+    padding: 4px 6px;
+  }
+
+  .cockpit-container {
+    padding: 8px 12px;
+  }
+
+  .steering-wheel {
+    border-width: 16px;
+  }
+
+  .pedals-container {
+    gap: 8px;
+  }
+
+  .pedal {
+    width: 65px;
+    font-size: 10px;
+  }
+
 }
+
+/* =============================================
+   TELAS COM POUCA ALTURA
+   ============================================= */
+
 @media (max-height: 430px) {
-  .top-bar { min-height: 40px; padding-top: 5px; padding-bottom: 5px; }
-  .dashboard { padding: 4px; }
-  .telemetry-card { padding: 2px 10px; }
-  .telemetry-val { font-size: 15px; }
-  .cockpit-container { padding-top: 4px; padding-bottom: 4px; }
-  .control-hint { display: none; }
-  .pedal { min-height: 90px; }
-  .footer-note { padding-top: 3px; padding-bottom: max(3px, env(safe-area-inset-bottom)); }
+
+  .top-bar {
+    min-height: 40px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .dashboard {
+    padding: 4px;
+  }
+
+  .telemetry-card {
+    padding: 2px 10px;
+  }
+
+  .telemetry-val {
+    font-size: 15px;
+  }
+
+  .cockpit-container {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .control-hint {
+    display: none;
+  }
+
+  .pedal {
+    min-height: 90px;
+  }
+
+  .footer-note {
+    padding-top: 3px;
+    padding-bottom: max(3px, env(safe-area-inset-bottom));
+  }
+
 }
